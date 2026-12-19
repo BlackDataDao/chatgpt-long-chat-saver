@@ -19,7 +19,10 @@ Version 2.0.0. Interface language: English.
 
 ## Download
 
-**[Download chatgpt-long-chat-saver-v2.0.0.zip](https://github.com/BlackDataDao/chatgpt-long-chat-saver/releases/download/v2.0.0/chatgpt-long-chat-saver-v2.0.0.zip)** (direct link, no account needed). Unzip it, then follow the installation steps below. All releases are on the [Releases page](https://github.com/BlackDataDao/chatgpt-long-chat-saver/releases).
+**[Download chatgpt-long-chat-saver-v2.0.0.zip](https://github.com/BlackDataDao/chatgpt-long-chat-saver/releases/download/v2.0.0/chatgpt-long-chat-saver-v2.0.0.zip)** (English UI, direct link, no account needed).
+**[中文版下载 chatgpt-long-chat-saver-v2.0.0-zh.zip](https://github.com/BlackDataDao/chatgpt-long-chat-saver/releases/download/v2.0.0/chatgpt-long-chat-saver-v2.0.0-zh.zip)** (Chinese UI, with the Chinese install guide inside).
+
+Unzip either file, then follow the installation steps below. All releases are on the [Releases page](https://github.com/BlackDataDao/chatgpt-long-chat-saver/releases).
 
 ## Screenshots
 
