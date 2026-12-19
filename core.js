@@ -353,20 +353,20 @@ function graph(c){
 }
 function formatMessage(m){
  const parts=[],issues=[],visuals=(m.visuals||[]).slice();
- const mark=note=>{issues.push(note);return '〔'+note+'〕';};
+ const mark=note=>{issues.push(note);return '['+note+']';};
  function process(raw){
   const slots=[];
   let prefix='ArchiveSlotZ';while(raw.includes(prefix))prefix+='Z';
   const slot=(html,markdown)=>{slots.push({html,markdown});return prefix+slots.length+'Z';};
   const attr=(s,k)=>{const v=s.match(new RegExp('(?:^|\\s)'+k+'\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|\\{([^{}]*)\\})'));return v?(v[1]??v[2]??v[3]).replace(/^String\.raw`([\s\S]*)`$/,'$1'):'';};
   const link=(label,url)=>safeURL(url)?slot('<a rel="noreferrer" href="'+esc(safeURL(url))+'">'+esc(label)+'</a>','['+label+']('+safeURL(url)+')'):esc(label)+mark('link not resolved');
-  const cite=ids=>ids?.length?ids.map(id=>{const r=m.references?.find(r=>r.ref===id);return r?link('〔'+r.title+'〕',r.url):mark('reference not matched');}).join(''):mark('reference not matched');
+  const cite=ids=>ids?.length?ids.map(id=>{const r=m.references?.find(r=>r.ref===id);return r?link('['+r.title+']',r.url):mark('reference not matched');}).join(''):mark('reference not matched');
   const formula=(expr,block=false)=>{
    try{
     if(!expr||expr.length>8000)throw Error();
     const html=globalThis.katex.renderToString(expr,{trust:false,output:'mathml',throwOnError:true,maxExpand:500,maxSize:15,displayMode:block,strict:'ignore'});
     return slot(html,block?'$$'+expr+'$$':'\\('+expr+'\\)');
-   }catch{issues.push('formula could not be typeset');return slot('<code>'+esc(expr||'formula unavailable')+'</code>',expr||'〔formula unavailable〕');}
+   }catch{issues.push('formula could not be typeset');return slot('<code>'+esc(expr||'formula unavailable')+'</code>',expr||'[formula unavailable]');}
   };
   const protect=[];
   const save=t=>{protect.push(t);return prefix+'C'+protect.length+'Z';};
@@ -476,7 +476,7 @@ function renderMD(doc){
  const lines=['# '+doc.title,'','## Question index','',...indexEntries(doc).map((e,i)=>(i+1)+'. ['+e.label.replace(/[\\[\]]/g,'\\$&')+'](#'+e.id+')'),''];
  for(const g of groups){
   lines.push('<a id="'+g.id+'"></a>','## '+g.label,'');
-  for(const m of g.items)lines.push(...m.parts.map(p=>['metrics','scores'].includes(p.type)?layoutMD(p):p.type==='formatted'?p.markdown:p.type==='text'?p.text:'['+(p.label||p.kind||'media')+', see HTML/JSON]'),...(m.references||[]).map(r=>'- '+r.title+'：'+r.url),'');
+  for(const m of g.items)lines.push(...m.parts.map(p=>['metrics','scores'].includes(p.type)?layoutMD(p):p.type==='formatted'?p.markdown:p.type==='text'?p.text:'['+(p.label||p.kind||'media')+', see HTML/JSON]'),...(m.references||[]).map(r=>'- '+r.title+': '+r.url),'');
  }
  return lines.concat(['## Export check','',...audit(doc,groups).map(t=>'- '+t),...(safeURL(doc.url)?['- [Original conversation]('+safeURL(doc.url)+')']:[])]).join('\n');
 }
