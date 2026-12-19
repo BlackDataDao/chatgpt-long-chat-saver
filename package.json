@@ -1,0 +1,14 @@
+{
+  "name": "chatgpt-long-chat-saver",
+  "version": "2.0.0",
+  "description": "Chrome/Edge extension that saves a long ChatGPT conversation as HTML, PDF, JSON, or Markdown with a table of contents.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check core.js && node --check archive.js && node --check capture.js && node --check popup.js",
+    "test": "npm run check && node tests/unit.cjs && node tests/diagram.cjs && node tests/metrics.cjs && node tests/v2.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
