@@ -17,6 +17,12 @@ Version 2.0.0. Interface language: English.
 - Saved JSON keeps the visible message content, timestamps, fetched media, and coverage records. It does not export account login data, hidden reasoning, or background logs. JSON does not include messages the server did not return or attachments that cannot be accessed.
 - No formula library is loaded online, and the extension adds no new permissions. This version has not been tested end to end with a real account.
 
+## Screenshots
+
+| Popup | Export workspace |
+| --- | --- |
+| ![Popup](screenshots/popup.png) | ![Export workspace](screenshots/workspace.png) |
+
 ## Installation (Windows / macOS / Linux)
 
 1. Extract the ZIP fully to a local folder, e.g. `ChatGPT-Archive`. Do not select the ZIP itself.
