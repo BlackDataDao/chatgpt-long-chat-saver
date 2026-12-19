@@ -3,6 +3,7 @@
 const $=id=>document.getElementById(id),core=ArchiveCore;
 let doc=null,htmlText='',previewURL=null,stopped=false,busy=false,imports=[];
 const params=new URLSearchParams(location.search),source=params.get('source')||'',tab=Number(params.get('tab'));
+document.querySelectorAll('.filepick input[type=file]').forEach(input=>input.addEventListener('change',()=>{input.parentElement.querySelector('.pick-name').textContent=input.files[0]?.name||'No file selected';}));
 let canRead=false;
 try{const u=new URL(source);canRead=Number.isInteger(tab)&&tab>0&&['chatgpt.com','chat.openai.com'].includes(u.hostname)&&/\/c\/[-\w]+(?:\/|$)/.test(u.pathname);}catch{}
 $('source').textContent=canRead?source:'No readable chat tab found. Open a ChatGPT page and click the extension icon, or import the official JSON.';
